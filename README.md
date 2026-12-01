@@ -45,7 +45,7 @@ Remember, bug reports are created in the hope that others with the same problem 
 
 ## Requirements
 
-Python 3.6+
+Python 3.7 or 3.8 (TensorFlow 2.3 does not support newer versions)
 
 ## Quickstart
 
@@ -120,7 +120,7 @@ uvicorn run:app --reload
 The command `uvicorn run:app` refers to:
 
 * `run`: the file `run.py` (the Python "module").
-* `app`: the object imported inside of `run.py` with the line `from app import app`.
+* `app`: the object created inside of `run.py` with the line `app = create_app()`.
 * `--reload`: make the server restart after code changes. Only do this for development.
 
 </details>
@@ -129,8 +129,23 @@ You already created an API that:
 
 * Receives HTTP requests in the _path_ `/prediction`.
 * `/prediction` _path_ take `POST` <em>operations</em> (also known as HTTP _methods_).
-* The _path_ parameter should be parse as `json` object.
-* If the mimetype does not indicate JSON `application/json` this returns `None`.
+* The request body must be a `json` list of objects, each one with an `url` key.
+* Invalid bodies (not JSON, not a list, or missing `url`) are rejected with a `422` response that explains the error.
+
+### Interactive API docs
+
+The API is built with [FastAPI](https://fastapi.tiangolo.com), so its documentation is generated automatically. With the server running, open:
+
+* [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) to try the API from your browser (Swagger UI).
+* [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc) for the alternative documentation (ReDoc).
+
+### Running the tests
+
+```bash
+pytest
+```
+
+The tests replace the models with a fake, so they run without the model weights.
 
 ### Example of an input data
 
