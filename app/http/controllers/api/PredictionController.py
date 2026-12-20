@@ -27,7 +27,7 @@ model_config = {
         storage_path.joinpath("model/config/config_full_yolo_fault_4_infer.json")
     ),
     "model_3": fspath(
-        storage_path.joinpath("model/config/config_full_yolo_panel.json")
+        storage_path.joinpath("model/config/config_full_yolo_panel_infer.json")
     ),
 }
 
