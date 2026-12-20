@@ -411,7 +411,7 @@ def disconnected(image, boxes, obj_thresh=0.5, area_min=400, merge=0, z_thresh=1
 
             area = (ymax - ymin) * (xmax - xmin)
             z_score = (
-                np.sum(image[np.int(ymin) : np.int(ymax), np.int(xmin) : np.int(xmax)])
+                np.sum(image[int(ymin) : int(ymax), int(xmin) : int(xmax)])
                 / area
             )
 
